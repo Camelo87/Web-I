@@ -210,6 +210,161 @@
           </p>
         </div>
       </section>
+
+      <!-- ===================== TIRA DE CATEGORÍAS ===================== -->
+      <!-- flex-wrap: una lista corta que fluye en las filas que hagan falta -->
+      <div class="border-y-2 border-tinta bg-tinta py-4 text-papel dark:border-noche-borde dark:bg-tomate-700 dark:text-hueso">
+        <ul
+          aria-label="Algunas categorías"
+          class="mx-auto flex max-w-pagina flex-wrap items-center justify-center gap-x-5 gap-y-1 px-margen font-display text-lg italic sm:text-xl"
+        >
+          <li>Legumbres</li>
+          <li aria-hidden="true" class="text-azafran-400">✻</li>
+          <li>Arroces</li>
+          <li aria-hidden="true" class="text-azafran-400">✻</li>
+          <li>Guisos</li>
+          <li aria-hidden="true" class="text-azafran-400">✻</li>
+          <li>Verdura</li>
+          <li aria-hidden="true" class="text-azafran-400">✻</li>
+          <li>Postres</li>
+          <li aria-hidden="true" class="text-azafran-400">✻</li>
+          <li>Pescado</li>
+        </ul>
+      </div>
+
+      <!-- ===================== CÓMO FUNCIONA ===================== -->
+      <section
+        id="como-funciona"
+        aria-labelledby="titulo-como"
+        class="bg-papel-hondo py-seccion dark:bg-noche-alta"
+      >
+        <div class="mx-auto max-w-pagina px-margen">
+          <p class="font-mono text-xs tracking-widest text-tinta-suave uppercase dark:text-hueso-suave">Cómo funciona</p>
+          <h2 id="titulo-como" class="mt-3 max-w-2xl font-display text-4xl leading-tight font-semibold text-balance sm:text-5xl">
+            Tres pasos, y ninguno es ir al súper sin lista.
+          </h2>
+
+          <!-- grid: tres pasos del mismo peso en columnas iguales desde md: -->
+          <ol class="mt-12 grid gap-6 md:grid-cols-3 lg:gap-8">
+            <li class="flex flex-col gap-3 rounded-ficha border-2 border-tinta bg-papel p-6 shadow-ficha dark:border-noche-borde dark:bg-noche dark:shadow-ficha-noche">
+              <span aria-hidden="true" class="font-display text-6xl leading-none font-bold text-tomate-600 italic dark:text-tomate-300">01</span>
+              <h3 class="font-display text-2xl font-semibold">Dinos qué tienes</h3>
+              <p class="text-tinta-suave dark:text-hueso-suave">
+                Escribe lo que te queda: «garbanzos, espinacas, un huevo». El buscador perdona
+                tildes y mayúsculas.
+              </p>
+            </li>
+            <li class="flex flex-col gap-3 rounded-ficha border-2 border-tinta bg-papel p-6 shadow-ficha dark:border-noche-borde dark:bg-noche dark:shadow-ficha-noche">
+              <span aria-hidden="true" class="font-display text-6xl leading-none font-bold text-tomate-600 italic dark:text-tomate-300">02</span>
+              <h3 class="font-display text-2xl font-semibold">Elige plato</h3>
+              <p class="text-tinta-suave dark:text-hueso-suave">
+                Filtra por categoría, por las rápidas de menos de 30 minutos o por las
+                vegetarianas.
+              </p>
+            </li>
+            <li class="flex flex-col gap-3 rounded-ficha border-2 border-tinta bg-papel p-6 shadow-ficha dark:border-noche-borde dark:bg-noche dark:shadow-ficha-noche">
+              <span aria-hidden="true" class="font-display text-6xl leading-none font-bold text-tomate-600 italic dark:text-tomate-300">03</span>
+              <h3 class="font-display text-2xl font-semibold">Apunta lo que falta</h3>
+              <p class="text-tinta-suave dark:text-hueso-suave">
+                Los ingredientes que no tienes pasan a tu lista de la compra, que se queda
+                guardada aunque cierres la app.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===================== RECETAS DE LA SEMANA ===================== -->
+      <section id="recetas" aria-labelledby="titulo-recetas" class="mx-auto max-w-pagina px-margen py-seccion">
+        <!-- flex: en móvil, título y enlace apilados; desde md:, en la misma fila -->
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="font-mono text-xs tracking-widest text-tinta-suave uppercase dark:text-hueso-suave">Esta semana</p>
+            <h2 id="titulo-recetas" class="mt-3 font-display text-4xl leading-tight font-semibold sm:text-5xl">
+              Lo que más se cocina
+            </h2>
+          </div>
+          <a
+            href="#empezar"
+            class="self-start font-bold text-tomate-600 underline decoration-2 underline-offset-4 hover:decoration-4 md:self-auto dark:text-tomate-300"
+          >
+            Ver las 1.200 recetas
+          </a>
+        </div>
+
+        <!-- grid: 1 columna en móvil, 2 en tablet y 4 en escritorio. Las tarjetas
+             son flex en columna para empujar los datos al final (mt-auto) y que
+             todas queden alineadas aunque el título ocupe una o dos líneas -->
+        <ul class="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          <li>
+            <article class="flex h-full flex-col overflow-hidden rounded-ficha border-2 border-tinta bg-papel transition hover:-translate-y-1 hover:shadow-ficha dark:border-noche-borde dark:bg-noche-alta dark:hover:shadow-ficha-noche">
+              <div class="grid aspect-4/3 place-items-center border-b-2 border-tinta bg-azafran-400 dark:border-noche-borde">
+                <span aria-hidden="true" class="grid size-32 place-items-center rounded-full border-8 border-papel/60 bg-papel text-6xl shadow-ficha dark:bg-noche-alta dark:shadow-ficha-noche">🍳</span>
+              </div>
+              <div class="flex grow flex-col gap-3 p-5">
+                <p class="font-mono text-xs tracking-widest uppercase">Huevos</p>
+                <h3 class="font-display text-2xl leading-tight font-semibold">Tortilla de patatas</h3>
+                <p class="mt-auto flex justify-between border-t-2 border-dashed border-tinta/30 pt-3 text-sm font-semibold text-tinta-suave dark:border-hueso/20 dark:text-hueso-suave">
+                  <span>45 min</span><span>Media</span>
+                </p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="flex h-full flex-col overflow-hidden rounded-ficha border-2 border-tinta bg-papel transition hover:-translate-y-1 hover:shadow-ficha dark:border-noche-borde dark:bg-noche-alta dark:hover:shadow-ficha-noche">
+              <div class="grid aspect-4/3 place-items-center border-b-2 border-tinta bg-oliva-300 dark:border-noche-borde dark:bg-oliva-700">
+                <span aria-hidden="true" class="grid size-32 place-items-center rounded-full border-8 border-papel/60 bg-papel text-6xl shadow-ficha dark:bg-noche-alta dark:shadow-ficha-noche">🍆</span>
+              </div>
+              <div class="flex grow flex-col gap-3 p-5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <p class="font-mono text-xs tracking-widest uppercase">Verdura</p>
+                  <!-- No solo color: la etiqueta lleva icono y texto -->
+                  <p class="inline-flex items-center gap-1 rounded-full bg-oliva-100 px-2 py-0.5 text-xs font-bold text-oliva-700 dark:bg-oliva-700 dark:text-oliva-100">
+                    <span aria-hidden="true">✓</span> Vegetariana
+                  </p>
+                </div>
+                <h3 class="font-display text-2xl leading-tight font-semibold">Pisto manchego</h3>
+                <p class="mt-auto flex justify-between border-t-2 border-dashed border-tinta/30 pt-3 text-sm font-semibold text-tinta-suave dark:border-hueso/20 dark:text-hueso-suave">
+                  <span>50 min</span><span>Fácil</span>
+                </p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="flex h-full flex-col overflow-hidden rounded-ficha border-2 border-tinta bg-papel transition hover:-translate-y-1 hover:shadow-ficha dark:border-noche-borde dark:bg-noche-alta dark:hover:shadow-ficha-noche">
+              <div class="grid aspect-4/3 place-items-center border-b-2 border-tinta bg-tomate-400 dark:border-noche-borde dark:bg-tomate-700">
+                <span aria-hidden="true" class="grid size-32 place-items-center rounded-full border-8 border-papel/60 bg-papel text-6xl shadow-ficha dark:bg-noche-alta dark:shadow-ficha-noche">🥘</span>
+              </div>
+              <div class="flex grow flex-col gap-3 p-5">
+                <p class="font-mono text-xs tracking-widest uppercase">Legumbres</p>
+                <h3 class="font-display text-2xl leading-tight font-semibold">Lentejas de la abuela con chorizo</h3>
+                <p class="mt-auto flex justify-between border-t-2 border-dashed border-tinta/30 pt-3 text-sm font-semibold text-tinta-suave dark:border-hueso/20 dark:text-hueso-suave">
+                  <span>60 min</span><span>Fácil</span>
+                </p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="flex h-full flex-col overflow-hidden rounded-ficha border-2 border-tinta bg-papel transition hover:-translate-y-1 hover:shadow-ficha dark:border-noche-borde dark:bg-noche-alta dark:hover:shadow-ficha-noche">
+              <div class="grid aspect-4/3 place-items-center border-b-2 border-tinta bg-papel-hondo dark:border-noche-borde dark:bg-noche-borde">
+                <span aria-hidden="true" class="grid size-32 place-items-center rounded-full border-8 border-papel/60 bg-papel text-6xl shadow-ficha dark:bg-noche-alta dark:shadow-ficha-noche">🍮</span>
+              </div>
+              <div class="flex grow flex-col gap-3 p-5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <p class="font-mono text-xs tracking-widest uppercase">Postres</p>
+                  <p class="inline-flex items-center gap-1 rounded-full bg-oliva-100 px-2 py-0.5 text-xs font-bold text-oliva-700 dark:bg-oliva-700 dark:text-oliva-100">
+                    <span aria-hidden="true">✓</span> Vegetariana
+                  </p>
+                </div>
+                <h3 class="font-display text-2xl leading-tight font-semibold">Arroz con leche</h3>
+                <p class="mt-auto flex justify-between border-t-2 border-dashed border-tinta/30 pt-3 text-sm font-semibold text-tinta-suave dark:border-hueso/20 dark:text-hueso-suave">
+                  <span>40 min</span><span>Fácil</span>
+                </p>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </section>
     </main>
   </body>
 </html>
