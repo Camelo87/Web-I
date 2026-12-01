@@ -1,0 +1,127 @@
+/* ==========================================================================
+   La Despensa · landing (M5 Pixel Perfect)
+   Configuración CSS-first de Tailwind v4: nada de tailwind.config.js.
+   Todo el sistema de diseño está aquí, en @theme.
+   ========================================================================== */
+
+@import "tailwindcss";
+
+/* Modo oscuro con botón: dark: se activa cuando <html> tiene la clase .dark
+   (por defecto Tailwind v4 solo mira prefers-color-scheme y no se podría
+   cambiar a mano). La preferencia del sistema la lee src/tema.js. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* --- Tipografía --------------------------------------------------------
+     Fraunces (serifa con mucha personalidad, de recetario antiguo) para los
+     titulares y Manrope (sans legible) para el texto. Se instalan con npm
+     (@fontsource-variable), no con un CDN. */
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* --- Color --------------------------------------------------------------
+     Paleta propia de mercado: papel de estraza, tinta, tomate, azafrán y
+     oliva. Los tonos para texto están comprobados con WCAG AA (≥ 4,5:1)
+     contra el fondo en el que se usan (ver README). */
+  --color-papel: #fbf5e9;        /* fondo claro */
+  --color-papel-hondo: #f1e6d0;  /* secciones alternas, estraza */
+  --color-tinta: #231c17;        /* texto principal en claro (15,5:1) */
+  --color-tinta-suave: #5c4f45;  /* texto secundario en claro (7,3:1) */
+
+  --color-tomate-300: #f48d6e;   /* acento en oscuro (7,9:1 sobre noche) */
+  --color-tomate-400: #eb6a4a;   /* botón en oscuro */
+  --color-tomate-600: #c2381e;   /* acento en claro (5:1 sobre papel) */
+  --color-tomate-700: #9e2b15;   /* hover y banda final en oscuro */
+
+  --color-azafran-300: #f6c85f;
+  --color-azafran-400: #efb23a;  /* resaltados, siempre con texto tinta */
+
+  --color-oliva-100: #e6eacb;
+  --color-oliva-300: #bfcb7e;    /* etiqueta vegetariana en oscuro */
+  --color-oliva-700: #4f5a24;    /* etiqueta vegetariana en claro */
+
+  --color-noche: #16110e;        /* fondo oscuro: marrón casi negro, no gris */
+  --color-noche-alta: #221a16;   /* tarjetas en oscuro */
+  --color-noche-borde: #3a2f28;  /* bordes en oscuro */
+  --color-hueso: #f6eedf;        /* texto principal en oscuro (16:1) */
+  --color-hueso-suave: #c8b9a6;  /* texto secundario en oscuro (9:1) */
+
+  /* --- Espaciado y medidas ----------------------------------------------
+     La escala numérica de Tailwind (múltiplos de 0,25rem) sigue valiendo
+     para lo pequeño. Estos tokens fijan el ritmo de la página: */
+  --spacing-seccion: clamp(4rem, 3rem + 5vw, 7.5rem); /* py-seccion */
+  --spacing-margen: clamp(1.25rem, 0.75rem + 2.5vw, 3rem); /* px-margen */
+  --container-pagina: 76rem; /* max-w-pagina: ancho de lectura de la web */
+  --container-texto: 38rem;  /* max-w-texto: párrafos que no se estiran */
+
+  /* --- Bordes y sombras: el «look ficha de recetario» --------------------
+     Sombra dura sin desenfoque, como una tarjeta de cartulina sobre la mesa. */
+  --radius-ficha: 0.5rem;
+  --shadow-ficha: 5px 5px 0 0 var(--color-tinta);
+  --shadow-ficha-noche: 5px 5px 0 0 #000;
+
+  /* --- Movimiento (★ bonus) ----------------------------------------------
+     Las @keyframes van DENTRO de @theme: así Tailwind las emite solo si se
+     usa la utilidad, y --animate-entrada genera la clase animate-entrada. */
+  --ease-cajon: cubic-bezier(0.2, 0.9, 0.25, 1.15); /* un pelín de rebote */
+
+  --animate-entrada: entrada 0.7s var(--ease-cajon) both;
+  --animate-sello: sello 0.5s var(--ease-cajon) both;
+
+  @keyframes entrada {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes sello {
+    from {
+      opacity: 0;
+      transform: scale(1.8);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+/* Utilidad funcional propia para escalonar las animaciones de entrada:
+   retraso-150 → animation-delay: 150ms. Evita repetir [animation-delay:…]. */
+@utility retraso-* {
+  animation-delay: calc(--value(integer) * 1ms);
+}
+
+/* Pauta de cuaderno para la ficha de receta del hero. Es un fondo con
+   degradado repetido: mejor como utilidad con nombre que como un valor
+   arbitrario larguísimo en el HTML. Usa el token de borde del tema. */
+@utility papel-pautado {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 1.75rem,
+    color-mix(in oklab, var(--color-tomate-600) 22%, transparent) 1.75rem calc(1.75rem + 1px)
+  );
+}
+
+@layer base {
+  html {
+    /* Deja hueco a la cabecera fija al saltar a un ancla del menú */
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  ::selection {
+    background-color: var(--color-azafran-300);
+    color: var(--color-tinta);
+  }
+}
