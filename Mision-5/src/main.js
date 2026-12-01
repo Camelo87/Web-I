@@ -6,5 +6,7 @@ import "@fontsource-variable/manrope";
 import "./estilos.css";
 
 import { iniciarMenu } from "./menu.js";
+import { iniciarTema } from "./tema.js";
 
 iniciarMenu();
+iniciarTema();
