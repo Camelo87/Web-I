@@ -7,6 +7,8 @@ import "./estilos.css";
 
 import { iniciarMenu } from "./menu.js";
 import { iniciarTema } from "./tema.js";
+import { iniciarAparicion } from "./aparecer.js";
 
 iniciarMenu();
 iniciarTema();
+iniciarAparicion();

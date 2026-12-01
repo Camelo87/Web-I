@@ -276,7 +276,7 @@
 
           <!-- grid: tres pasos del mismo peso en columnas iguales desde md: -->
           <ol class="mt-12 grid gap-6 md:grid-cols-3 lg:gap-8">
-            <li class="flex flex-col gap-3 rounded-ficha border-2 border-tinta bg-papel p-6 shadow-ficha dark:border-noche-borde dark:bg-noche dark:shadow-ficha-noche">
+            <li data-aparecer class="flex flex-col gap-3 rounded-ficha border-2 border-tinta bg-papel p-6 shadow-ficha dark:border-noche-borde dark:bg-noche dark:shadow-ficha-noche">
               <span aria-hidden="true" class="font-display text-6xl leading-none font-bold text-tomate-600 italic dark:text-tomate-300">01</span>
               <h3 class="font-display text-2xl font-semibold">Dinos qué tienes</h3>
               <p class="text-tinta-suave dark:text-hueso-suave">
@@ -284,7 +284,7 @@
                 tildes y mayúsculas.
               </p>
             </li>
-            <li class="flex flex-col gap-3 rounded-ficha border-2 border-tinta bg-papel p-6 shadow-ficha dark:border-noche-borde dark:bg-noche dark:shadow-ficha-noche">
+            <li data-aparecer class="retraso-150 flex flex-col gap-3 rounded-ficha border-2 border-tinta bg-papel p-6 shadow-ficha dark:border-noche-borde dark:bg-noche dark:shadow-ficha-noche">
               <span aria-hidden="true" class="font-display text-6xl leading-none font-bold text-tomate-600 italic dark:text-tomate-300">02</span>
               <h3 class="font-display text-2xl font-semibold">Elige plato</h3>
               <p class="text-tinta-suave dark:text-hueso-suave">
@@ -292,7 +292,7 @@
                 vegetarianas.
               </p>
             </li>
-            <li class="flex flex-col gap-3 rounded-ficha border-2 border-tinta bg-papel p-6 shadow-ficha dark:border-noche-borde dark:bg-noche dark:shadow-ficha-noche">
+            <li data-aparecer class="retraso-300 flex flex-col gap-3 rounded-ficha border-2 border-tinta bg-papel p-6 shadow-ficha dark:border-noche-borde dark:bg-noche dark:shadow-ficha-noche">
               <span aria-hidden="true" class="font-display text-6xl leading-none font-bold text-tomate-600 italic dark:text-tomate-300">03</span>
               <h3 class="font-display text-2xl font-semibold">Apunta lo que falta</h3>
               <p class="text-tinta-suave dark:text-hueso-suave">
@@ -326,7 +326,7 @@
              son flex en columna para empujar los datos al final (mt-auto) y que
              todas queden alineadas aunque el título ocupe una o dos líneas -->
         <ul class="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-          <li>
+          <li data-aparecer>
             <article class="flex h-full flex-col overflow-hidden rounded-ficha border-2 border-tinta bg-papel transition hover:-translate-y-1 hover:shadow-ficha dark:border-noche-borde dark:bg-noche-alta dark:hover:shadow-ficha-noche">
               <div class="grid aspect-4/3 place-items-center border-b-2 border-tinta bg-azafran-400 dark:border-noche-borde">
                 <span aria-hidden="true" class="grid size-32 place-items-center rounded-full border-8 border-papel/60 bg-papel text-6xl shadow-ficha dark:bg-noche-alta dark:shadow-ficha-noche">🍳</span>
@@ -340,7 +340,7 @@
               </div>
             </article>
           </li>
-          <li>
+          <li data-aparecer class="retraso-100">
             <article class="flex h-full flex-col overflow-hidden rounded-ficha border-2 border-tinta bg-papel transition hover:-translate-y-1 hover:shadow-ficha dark:border-noche-borde dark:bg-noche-alta dark:hover:shadow-ficha-noche">
               <div class="grid aspect-4/3 place-items-center border-b-2 border-tinta bg-oliva-300 dark:border-noche-borde dark:bg-oliva-700">
                 <span aria-hidden="true" class="grid size-32 place-items-center rounded-full border-8 border-papel/60 bg-papel text-6xl shadow-ficha dark:bg-noche-alta dark:shadow-ficha-noche">🍆</span>
@@ -360,7 +360,7 @@
               </div>
             </article>
           </li>
-          <li>
+          <li data-aparecer class="retraso-200">
             <article class="flex h-full flex-col overflow-hidden rounded-ficha border-2 border-tinta bg-papel transition hover:-translate-y-1 hover:shadow-ficha dark:border-noche-borde dark:bg-noche-alta dark:hover:shadow-ficha-noche">
               <div class="grid aspect-4/3 place-items-center border-b-2 border-tinta bg-tomate-400 dark:border-noche-borde dark:bg-tomate-700">
                 <span aria-hidden="true" class="grid size-32 place-items-center rounded-full border-8 border-papel/60 bg-papel text-6xl shadow-ficha dark:bg-noche-alta dark:shadow-ficha-noche">🥘</span>
@@ -374,7 +374,7 @@
               </div>
             </article>
           </li>
-          <li>
+          <li data-aparecer class="retraso-300">
             <article class="flex h-full flex-col overflow-hidden rounded-ficha border-2 border-tinta bg-papel transition hover:-translate-y-1 hover:shadow-ficha dark:border-noche-borde dark:bg-noche-alta dark:hover:shadow-ficha-noche">
               <div class="grid aspect-4/3 place-items-center border-b-2 border-tinta bg-papel-hondo dark:border-noche-borde dark:bg-noche-borde">
                 <span aria-hidden="true" class="grid size-32 place-items-center rounded-full border-8 border-papel/60 bg-papel text-6xl shadow-ficha dark:bg-noche-alta dark:shadow-ficha-noche">🍮</span>
@@ -412,7 +412,7 @@
                tarjeta grande ocupa 2 columnas y 2 filas (col-span / row-span) -->
           <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             <!-- Grande: buscador -->
-            <article class="flex flex-col gap-6 rounded-ficha border-2 border-tinta bg-tomate-600 p-6 text-papel shadow-ficha sm:p-8 md:col-span-2 lg:row-span-2 dark:border-noche-borde dark:bg-tomate-700 dark:text-hueso dark:shadow-ficha-noche">
+            <article data-aparecer class="flex flex-col gap-6 rounded-ficha border-2 border-tinta bg-tomate-600 p-6 text-papel shadow-ficha sm:p-8 md:col-span-2 lg:row-span-2 dark:border-noche-borde dark:bg-tomate-700 dark:text-hueso dark:shadow-ficha-noche">
               <h3 class="font-display text-3xl leading-tight font-semibold sm:text-4xl">Un buscador que perdona</h3>
               <p class="max-w-texto">
                 «Garbanzo», «garbanzos» o «GARBANZOS»: da igual cómo lo escribas. Busca mientras
@@ -434,7 +434,7 @@
             </article>
 
             <!-- Ancha: lista de la compra -->
-            <article class="flex flex-col gap-5 rounded-ficha border-2 border-tinta bg-papel p-6 shadow-ficha sm:flex-row sm:items-center md:col-span-2 dark:border-noche-borde dark:bg-noche dark:shadow-ficha-noche">
+            <article data-aparecer class="retraso-100 flex flex-col gap-5 rounded-ficha border-2 border-tinta bg-papel p-6 shadow-ficha sm:flex-row sm:items-center md:col-span-2 dark:border-noche-borde dark:bg-noche dark:shadow-ficha-noche">
               <div class="flex flex-col gap-2 sm:basis-1/2">
                 <h3 class="font-display text-2xl font-semibold">La lista se hace sola</h3>
                 <p class="text-tinta-suave dark:text-hueso-suave">
@@ -450,14 +450,14 @@
             </article>
 
             <!-- Pequeña: publicar -->
-            <article class="flex flex-col gap-2 rounded-ficha border-2 border-tinta bg-azafran-400 p-6 text-tinta shadow-ficha dark:border-noche-borde dark:shadow-ficha-noche">
+            <article data-aparecer class="retraso-200 flex flex-col gap-2 rounded-ficha border-2 border-tinta bg-azafran-400 p-6 text-tinta shadow-ficha dark:border-noche-borde dark:shadow-ficha-noche">
               <span aria-hidden="true" class="font-display text-4xl">✎</span>
               <h3 class="font-display text-2xl font-semibold">Publica la tuya</h3>
               <p>Un formulario que te avisa si algo no cuadra antes de enviar.</p>
             </article>
 
             <!-- Pequeña: sin conexión -->
-            <article class="flex flex-col gap-2 rounded-ficha border-2 border-tinta bg-tinta p-6 text-papel shadow-ficha dark:border-noche-borde dark:bg-noche dark:text-hueso dark:shadow-ficha-noche">
+            <article data-aparecer class="retraso-300 flex flex-col gap-2 rounded-ficha border-2 border-tinta bg-tinta p-6 text-papel shadow-ficha dark:border-noche-borde dark:bg-noche dark:text-hueso dark:shadow-ficha-noche">
               <span aria-hidden="true" class="font-display text-4xl text-azafran-400">☁</span>
               <h3 class="font-display text-2xl font-semibold">Sin cobertura, también</h3>
               <p class="text-papel/80 dark:text-hueso-suave">Lo último que consultaste se queda guardado en el navegador.</p>
@@ -535,7 +535,7 @@
         <!-- flex: en móvil, texto y botón apilados; desde md:, enfrentados en una fila -->
         <div class="mx-auto flex max-w-pagina flex-col items-start gap-8 px-margen md:flex-row md:items-center md:justify-between">
           <div class="flex flex-col gap-4">
-            <h2 id="titulo-empezar" class="font-display text-5xl leading-none font-semibold italic sm:text-6xl lg:text-7xl">
+            <h2 id="titulo-empezar" data-aparecer class="font-display text-5xl leading-none font-semibold italic sm:text-6xl lg:text-7xl">
               ¿Y hoy qué comemos?
             </h2>
             <p class="max-w-texto text-lg">Abre La Despensa y que decida la nevera.</p>
