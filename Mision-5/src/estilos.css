@@ -120,6 +120,18 @@
     }
   }
 
+  /* Un único indicador de foco para toda la página (solo con teclado).
+     Tomate 600 sobre papel da 5:1 y tomate 300 sobre noche 7,9:1, por
+     encima del 3:1 que pide WCAG para indicadores. */
+  :focus-visible {
+    outline: 3px solid var(--color-tomate-600);
+    outline-offset: 3px;
+
+    @variant dark {
+      outline-color: var(--color-tomate-300);
+    }
+  }
+
   ::selection {
     background-color: var(--color-azafran-300);
     color: var(--color-tinta);

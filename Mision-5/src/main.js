@@ -4,3 +4,7 @@ import "@fontsource-variable/fraunces/opsz.css";
 import "@fontsource-variable/fraunces/opsz-italic.css";
 import "@fontsource-variable/manrope";
 import "./estilos.css";
+
+import { iniciarMenu } from "./menu.js";
+
+iniciarMenu();

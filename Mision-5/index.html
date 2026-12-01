@@ -3,14 +3,213 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="La Despensa: el recetario de barrio que te dice qué cocinar con lo que ya tienes en casa."
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>La Despensa · Cocina con lo que tienes</title>
     <script type="module" src="/src/main.js"></script>
   </head>
-  <body class="bg-papel font-sans text-tinta antialiased">
-    <main class="mx-auto max-w-pagina px-margen py-seccion">
-      <h1 class="font-display text-5xl">La Despensa</h1>
-      <p class="mt-4 max-w-texto text-tinta-suave">Sistema de diseño en marcha.</p>
+
+  <body
+    class="bg-papel font-sans text-tinta antialiased selection:bg-azafran-300 dark:bg-noche dark:text-hueso"
+  >
+    <!-- Enlace para saltar la cabecera con el teclado: invisible hasta que recibe foco -->
+    <a
+      href="#contenido"
+      class="sr-only rounded-ficha bg-tinta px-4 py-3 font-bold text-papel focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 dark:bg-hueso dark:text-noche"
+    >
+      Saltar al contenido
+    </a>
+
+    <!-- ===================== CABECERA ===================== -->
+    <header
+      class="sticky top-0 z-40 border-b-2 border-tinta bg-papel/90 backdrop-blur-sm dark:border-noche-borde dark:bg-noche/90"
+    >
+      <!-- flex: una sola fila (logo · navegación · acciones) repartida a los extremos -->
+      <div class="mx-auto flex max-w-pagina items-center justify-between gap-4 px-margen py-2">
+        <a href="#" class="flex items-center gap-2 font-display text-2xl font-semibold italic">
+          <svg viewBox="0 0 32 32" class="size-8" aria-hidden="true">
+            <circle cx="16" cy="16" r="15" class="fill-tomate-600 dark:fill-tomate-400" />
+            <circle
+              cx="16"
+              cy="16"
+              r="9"
+              fill="none"
+              stroke-width="2"
+              class="stroke-papel dark:stroke-noche"
+            />
+            <circle cx="16" cy="16" r="3" class="fill-papel dark:fill-noche" />
+          </svg>
+          La Despensa
+        </a>
+
+        <nav aria-label="Principal" class="hidden md:block">
+          <ul class="flex items-center gap-6 text-sm font-semibold lg:gap-8">
+            <li><a href="#como-funciona" class="py-2 underline-offset-4 hover:underline">Cómo funciona</a></li>
+            <li><a href="#recetas" class="py-2 underline-offset-4 hover:underline">Recetas</a></li>
+            <li><a href="#funciones" class="py-2 underline-offset-4 hover:underline">Funciones</a></li>
+            <li><a href="#preguntas" class="py-2 underline-offset-4 hover:underline">Preguntas</a></li>
+          </ul>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a
+            href="#empezar"
+            class="hidden min-h-11 items-center rounded-ficha border-2 border-tinta bg-azafran-400 px-4 text-sm font-bold text-tinta transition hover:bg-azafran-300 lg:inline-flex dark:border-azafran-400"
+          >
+            Abrir la app
+          </a>
+
+          <!-- Menú móvil: el icono cambia según aria-expanded (group-aria-expanded:) -->
+          <button
+            id="boton-menu"
+            type="button"
+            class="group grid size-11 place-items-center rounded-ficha border-2 border-tinta md:hidden dark:border-hueso-suave"
+            aria-expanded="false"
+            aria-controls="menu-movil"
+            aria-label="Abrir menú"
+          >
+            <svg viewBox="0 0 24 24" class="size-6 group-aria-expanded:hidden" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <svg viewBox="0 0 24 24" class="hidden size-6 group-aria-expanded:block" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="menu-movil" aria-label="Principal (móvil)" class="border-t-2 border-tinta md:hidden dark:border-noche-borde" hidden>
+        <ul class="flex flex-col px-margen py-2 font-display text-2xl">
+          <li><a href="#como-funciona" class="block py-3">Cómo funciona</a></li>
+          <li><a href="#recetas" class="block py-3">Recetas</a></li>
+          <li><a href="#funciones" class="block py-3">Funciones</a></li>
+          <li><a href="#preguntas" class="block py-3">Preguntas</a></li>
+          <li><a href="#empezar" class="block py-3 text-tomate-600 dark:text-tomate-300">Abrir la app →</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <!-- ===================== HERO ===================== -->
+      <!-- grid: en móvil, una columna (texto y luego ficha); desde md:, dos columnas -->
+      <section
+        aria-labelledby="titulo-hero"
+        class="mx-auto grid max-w-pagina items-center gap-14 px-margen pt-10 pb-seccion md:grid-cols-2 md:gap-10 md:pt-16 lg:gap-20"
+      >
+        <div class="flex flex-col items-start gap-6">
+          <p
+            class="rounded-full border-2 border-tinta px-3 py-1 font-mono text-xs tracking-widest uppercase motion-safe:animate-entrada dark:border-hueso-suave"
+          >
+            Recetario de barrio · nº 5
+          </p>
+
+          <h1
+            id="titulo-hero"
+            class="font-display text-5xl leading-none font-semibold tracking-tight text-balance motion-safe:animate-entrada motion-safe:retraso-100 sm:text-6xl lg:text-7xl"
+          >
+            Abre la nevera.
+            <em class="text-tomate-600 dark:text-tomate-300">La receta la ponemos nosotros.</em>
+          </h1>
+
+          <p
+            class="max-w-texto text-lg text-tinta-suave motion-safe:animate-entrada motion-safe:retraso-200 dark:text-hueso-suave"
+          >
+            Dinos qué te queda en la despensa y te proponemos platos de verdad, de los que se
+            hacen en casa. Lo que te falte va directo a tu lista de la compra.
+          </p>
+
+          <div class="flex flex-wrap gap-4 motion-safe:animate-entrada motion-safe:retraso-300">
+            <a
+              href="#empezar"
+              class="inline-flex min-h-12 items-center gap-2 rounded-ficha border-2 border-tinta bg-tomate-600 px-6 font-bold text-papel shadow-ficha transition hover:-translate-y-0.5 hover:bg-tomate-700 active:translate-y-0 active:shadow-none dark:border-hueso dark:bg-tomate-400 dark:text-noche dark:shadow-ficha-noche dark:hover:bg-tomate-300"
+            >
+              Buscar una receta
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="#como-funciona"
+              class="inline-flex min-h-12 items-center rounded-ficha border-2 border-tinta px-6 font-bold transition hover:bg-tinta hover:text-papel dark:border-hueso dark:hover:bg-hueso dark:hover:text-noche"
+            >
+              Ver cómo funciona
+            </a>
+          </div>
+
+          <!-- grid de 3 columnas iguales: tres cifras que deben alinearse entre sí -->
+          <dl
+            class="mt-4 grid w-full grid-cols-3 gap-4 border-t-2 border-tinta pt-6 motion-safe:animate-entrada motion-safe:retraso-400 dark:border-noche-borde"
+          >
+            <div>
+              <dt class="text-xs font-semibold tracking-wide text-tinta-suave uppercase dark:text-hueso-suave">Recetas</dt>
+              <dd class="font-display text-3xl font-semibold lg:text-4xl">1.200+</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-semibold tracking-wide text-tinta-suave uppercase dark:text-hueso-suave">Categorías</dt>
+              <dd class="font-display text-3xl font-semibold lg:text-4xl">14</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-semibold tracking-wide text-tinta-suave uppercase dark:text-hueso-suave">Precio</dt>
+              <dd class="font-display text-3xl font-semibold lg:text-4xl">0 €</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Fichas apiladas SIN position:absolute: las tres piezas ocupan la misma
+             celda del grid (col-start-1 row-start-1) y se alinean con justify-self/self -->
+        <div class="grid justify-items-center md:justify-items-end">
+          <!-- Ficha de fondo, solo decorativa -->
+          <div
+            aria-hidden="true"
+            class="col-start-1 row-start-1 h-full w-full max-w-sm rotate-3 rounded-ficha border-2 border-tinta bg-azafran-300 shadow-ficha dark:border-hueso-suave dark:bg-tomate-700 dark:shadow-ficha-noche"
+          ></div>
+
+          <article
+            aria-labelledby="ficha-titulo"
+            class="col-start-1 row-start-1 w-full max-w-sm -rotate-2 rounded-ficha border-2 border-tinta bg-papel papel-pautado p-6 shadow-ficha transition-transform duration-300 hover:rotate-0 motion-safe:animate-entrada motion-safe:retraso-300 sm:p-8 dark:border-hueso-suave dark:bg-noche-alta dark:shadow-ficha-noche"
+          >
+            <div class="flex items-center gap-3 font-mono text-xs uppercase">
+              <span>Ficha nº 027</span>
+              <span class="rounded-full bg-tinta px-2 py-0.5 text-papel dark:bg-hueso dark:text-noche">Huevos</span>
+            </div>
+
+            <!-- pr-16: deja hueco al sello para que no tape el título -->
+            <h2 id="ficha-titulo" class="mt-4 pr-16 font-display text-3xl leading-tight font-semibold sm:text-4xl">
+              Tortilla de patatas
+            </h2>
+
+            <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-tinta-suave dark:text-hueso-suave">
+              <li>45 min</li>
+              <li>Dificultad media</li>
+              <li>4 raciones</li>
+            </ul>
+
+            <h3 class="mt-6 font-mono text-xs tracking-widest uppercase">Ingredientes</h3>
+            <!-- leading-7 = 1,75rem, el mismo paso que la pauta de papel-pautado -->
+            <ul class="mt-1 grid grid-cols-2 gap-x-4 leading-7">
+              <li>6 huevos</li>
+              <li>4 patatas</li>
+              <li>1 cebolla</li>
+              <li>Aceite de oliva</li>
+              <li>Sal</li>
+              <li>Paciencia</li>
+            </ul>
+
+            <p class="mt-4 leading-7 italic">
+              <strong class="not-italic">Truco de la casa:</strong> deja reposar las patatas
+              cinco minutos con el huevo antes de cuajar.
+            </p>
+          </article>
+
+          <!-- Sello: misma celda, arriba a la derecha -->
+          <p
+            class="col-start-1 row-start-1 -mt-8 -mr-3 grid size-24 sm:size-28 rotate-12 place-items-center self-start justify-self-end rounded-full border-4 border-double border-tomate-600 bg-papel p-2 text-center font-display text-xs leading-tight sm:text-sm font-bold text-tomate-600 uppercase motion-safe:animate-sello motion-safe:retraso-900 dark:border-tomate-300 dark:bg-noche-alta dark:text-tomate-300"
+          >
+            Probada en casa
+          </p>
+        </div>
+      </section>
     </main>
   </body>
 </html>
