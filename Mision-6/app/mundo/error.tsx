@@ -5,6 +5,7 @@
 // /mundo y /mundo/[id] (TheMealDB caído, sin red, JSON inesperado) sin
 // tumbar el resto de la app: la cabecera y el layout siguen ahí.
 
+import Link from "next/link";
 import { useEffect } from "react";
 
 export default function ErrorMundo({ error, retry }: { error: unknown; retry: () => void }) {
@@ -30,13 +31,12 @@ export default function ErrorMundo({ error, retry }: { error: unknown; retry: ()
         >
           Reintentar
         </button>
-        {/* <a> y no <Link>: dentro de un error boundary es más seguro recargar del todo */}
-        <a
+        <Link
           href="/recetas"
           className="inline-flex min-h-11 items-center rounded-ficha border-2 border-tinta px-5 font-semibold dark:border-hueso"
         >
           Ir a las recetas de la casa
-        </a>
+        </Link>
       </div>
     </div>
   );

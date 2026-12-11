@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import Cabecera from "@/components/Cabecera";
 import Pie from "@/components/Pie";
+import { SCRIPT_TEMA } from "@/lib/tema";
 import "./globals.css";
 
 // next/font las descarga al compilar y las sirve desde el propio dominio:
@@ -18,7 +19,13 @@ export const metadata: Metadata = {
 // renderiza en el servidor y se comparte entre todas las páginas.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${fraunces.variable} ${manrope.variable}`}>
+    // suppressHydrationWarning: el script del <head> añade clases a <html>
+    // antes de que React hidrate, y esa diferencia es a propósito.
+    <html lang="es" className={`${fraunces.variable} ${manrope.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Antes de pintar: tema guardado sin destello (ver lib/tema.ts) */}
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
+      </head>
       <body className="flex min-h-dvh flex-col bg-papel font-sans text-tinta antialiased dark:bg-noche dark:text-hueso">
         <a
           href="#contenido"

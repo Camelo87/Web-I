@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SelectorTema from "./SelectorTema";
 
 const ENLACES = [
   { href: "/recetas", texto: "Recetas" },
@@ -6,7 +7,7 @@ const ENLACES = [
   { href: "/lista", texto: "Mi lista" },
 ];
 
-// Server Component: solo enlaces. La navegación no necesita estado, así que
+// Server Component: solo enlaces (el selector de tema es la única isla de cliente). La navegación no necesita estado, así que
 // no hay 'use client' aquí (en la M5 el menú móvil era JS; aquí los enlaces
 // caben en una fila que se parte con flex-wrap).
 export default function Cabecera() {
@@ -30,6 +31,7 @@ export default function Cabecera() {
             ))}
           </ul>
         </nav>
+        <SelectorTema />
       </div>
     </header>
   );
