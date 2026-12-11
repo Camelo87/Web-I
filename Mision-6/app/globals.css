@@ -1,0 +1,122 @@
+/* ==========================================================================
+   La Despensa · Boss Final (M6, Next.js 16)
+   Tailwind v4 CSS-first: el sistema de diseño de la M5, todo en @theme.
+   Correcciones de la M5 aplicadas aquí: sin colores sueltos (#000) fuera de
+   los tokens, y modo oscuro que funciona también sin JavaScript.
+   ========================================================================== */
+
+@import "tailwindcss";
+
+/* --- Modo oscuro con tres estados (claro / oscuro / sistema) -------------
+   - <html class="tema-oscuro">  → oscuro siempre.
+   - <html class="tema-claro">   → claro siempre.
+   - <html> sin clase            → sigue a prefers-color-scheme.
+   Sin JS no hay clase, así que la página sigue al sistema (en la M5 se
+   quedaba siempre en claro). El script del <head> solo pone la clase si
+   el usuario eligió algo a mano. */
+@custom-variant dark {
+  &:where(.tema-oscuro, .tema-oscuro *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(.tema-claro), :root:not(.tema-claro) *) {
+      @slot;
+    }
+  }
+}
+
+@theme {
+  /* --- Tipografía ------------------------------------------------------
+     next/font descarga Fraunces y Manrope en el build y las sirve desde el
+     propio dominio. Aquí solo se enlazan sus variables CSS. */
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* --- Color: la paleta de mercado de la M5 ---------------------------- */
+  --color-papel: #fbf5e9;
+  --color-papel-hondo: #f1e6d0;
+  --color-tinta: #231c17;
+  --color-tinta-suave: #5c4f45;
+
+  --color-tomate-300: #f48d6e;
+  --color-tomate-400: #eb6a4a;
+  --color-tomate-600: #c2381e;
+  --color-tomate-700: #9e2b15;
+
+  --color-azafran-300: #f6c85f;
+  --color-azafran-400: #efb23a;
+
+  --color-oliva-100: #e6eacb;
+  --color-oliva-300: #bfcb7e;
+  --color-oliva-700: #4f5a24;
+
+  --color-noche: #16110e;
+  --color-noche-alta: #221a16;
+  --color-noche-borde: #3a2f28;
+  --color-hueso: #f6eedf;
+  --color-hueso-suave: #c8b9a6;
+  /* Sombra en oscuro: antes era #000 suelto (feedback de la M5). */
+  --color-sombra-noche: #050302;
+
+  /* --- Espaciado y medidas --------------------------------------------- */
+  --spacing-seccion: clamp(3rem, 2rem + 4vw, 6rem);
+  --spacing-margen: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+  --container-pagina: 76rem;
+  --container-texto: 38rem;
+
+  /* --- Forma: el «look ficha de recetario» ------------------------------ */
+  --radius-ficha: 0.5rem;
+  --shadow-ficha: 5px 5px 0 0 var(--color-tinta);
+  --shadow-ficha-noche: 5px 5px 0 0 var(--color-sombra-noche);
+
+  /* --- Movimiento -------------------------------------------------------- */
+  --ease-cajon: cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  --animate-entrada: entrada 0.6s var(--ease-cajon) both;
+
+  @keyframes entrada {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Pauta de cuaderno de las fichas. El color de la pauta cambia en oscuro
+   con una variable propia, en vez de fijar tomate-600 en los dos temas. */
+@utility papel-pautado {
+  --pauta: color-mix(in oklab, var(--color-tomate-600) 22%, transparent);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 1.75rem,
+    var(--pauta) 1.75rem calc(1.75rem + 1px)
+  );
+  @variant dark {
+    --pauta: color-mix(in oklab, var(--color-tomate-300) 14%, transparent);
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    @variant dark {
+      color-scheme: dark;
+    }
+  }
+
+  body {
+    /* Seguro barato contra el scroll horizontal (fichas giradas, sellos…) */
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-tomate-600);
+    outline-offset: 3px;
+    @variant dark {
+      outline-color: var(--color-tomate-300);
+    }
+  }
+}
