@@ -72,7 +72,10 @@ export function formatearCantidad(cantidad: number | null, unidad: string): stri
       ? FRACCIONES[resto]
       : `${entera} ${FRACCIONES[resto]}`
     : numero.format(cantidad);
-  return unidad ? `${texto} ${unidad}` : texto;
+  if (!unidad) return texto;
+  // "1 dientes" → "1 diente", "½ cucharaditas" → "½ cucharadita"
+  const enSingular = cantidad <= 1 && unidad.endsWith("s") ? unidad.slice(0, -1) : unidad;
+  return `${texto} ${enSingular}`;
 }
 
 /**

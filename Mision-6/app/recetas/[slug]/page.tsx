@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Raciones from "@/components/Raciones";
 import { DatosReceta } from "@/components/TarjetaReceta";
-import { formatearCantidad } from "@/lib/cantidades";
 import { obtenerReceta, obtenerSlugs } from "@/lib/recetas";
 import { CATEGORIAS } from "@/lib/tipos";
 
@@ -62,14 +62,7 @@ export default async function PaginaReceta({ params }: PageProps<"/recetas/[slug
         <h2 id="titulo-ingredientes" className="font-display text-2xl font-semibold">
           Ingredientes
         </h2>
-        <ul className="mt-3">
-          {receta.ingredientes.map((ing) => (
-            <li key={ing.nombre} className="flex justify-between gap-4 py-1">
-              <span>{ing.nombre}</span>
-              <span className="font-semibold">{formatearCantidad(ing.cantidad, ing.unidad)}</span>
-            </li>
-          ))}
-        </ul>
+        <Raciones slug={receta.slug} racionesBase={receta.raciones} ingredientes={receta.ingredientes} />
       </section>
     </article>
   );
