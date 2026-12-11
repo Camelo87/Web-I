@@ -171,7 +171,7 @@ en PDF y la corrección completa de la M5 (92/100) pegada en el mismo mensaje. C
 Seguir con La Despensa (para que el Boss Final junte todas las misiones) lo propuso el agente y me pareció
 bien.
 
-**Cómo lo supervisé.** Antes de cada commit tenía que pasar `npm run build`, `eslint` y `tsc`. Las
+**Cómo lo supervisé.** Cada fase con código tenía que pasar `npm run build`, `eslint` y `tsc` antes del commit. Las
 pantallas se probaron con Playwright a 360, 768 y 1280 px, en claro y en oscuro, y también sin
 JavaScript. Los códigos de estado del API se comprobaron con `curl` uno a uno. Los errores de TheMealDB
 se probaron con un servidor falso (`MEALDB_URL`) que devuelve 503, 500 y `meals: null`.
