@@ -15,7 +15,7 @@ Qué se puede hacer:
 - **Recetas del mundo**: platos de 7 cocinas pedidos a TheMealDB desde el servidor y guardados en caché.
 - **Tema claro, oscuro o del sistema**, que sin JavaScript sigue al sistema.
 
-**Producción (Vercel):** _pendiente de desplegar_
+**Producción (Vercel):** https://web-i-alpha.vercel.app/
 
 ## Cómo arrancarlo
 ```
@@ -161,7 +161,7 @@ tests/          preparación de Vitest
 (Claude Opus 5.5)** trabajando en el repositorio, con un commit por fase. Mi papel fue darle las
 instrucciones, poner las condiciones y revisar lo que hacía.
 
-**Instrucciones que le di.** El prompt real fue «ponte a fuego con la mision 6 de web», con el enunciado
+**Instrucciones que le di.** Le pedí que hiciera la misión 6 de web y le pasé el enunciado
 en PDF y la corrección completa de la M5 (92/100) pegada en el mismo mensaje. Con eso, lo que le pedí fue:
 - aplicar los «Para subir de nivel» de la M5 (tokens sin valores sueltos, nada de márgenes negativos, sin
   scroll horizontal y un tema que funcione sin JS);
